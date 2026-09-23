@@ -1,0 +1,43 @@
+name: livin
+description: "A new Flutter project."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0" # lebih longgar & aman lintas channel
+
+dependencies:
+  cupertino_icons: ^1.0.8
+  flutter:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+  flutter_localizations:
+    sdk: flutter
+  flutter_svg: ^2.2.0
+  font_awesome_flutter: ^10.9.0
+  google_fonts: ^6.3.0
+  intl: ^0.19.0
+  material_design_icons_flutter: ^7.0.7296
+  smooth_page_indicator: ^1.2.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    # - images/livin_badge.svg
+    - images/
+    - images/icons/
+    # - images/
+
+    
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: images/AppIcon.png
+  adaptive_icon_foreground: images/AppIcon.png
+  adaptive_icon_background: images/AppIcon.png
