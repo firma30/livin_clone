@@ -30,6 +30,7 @@ flutter:
   assets:
     # - images/livin_badge.svg
     - images/
+    - images/bekliv.jpeg
     - images/icons/
     # - images/
 

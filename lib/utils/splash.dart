@@ -1,6 +1,7 @@
 // ignore_for_file: unused_import
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -20,7 +21,17 @@ class _SplashScreenState extends State<SplashScreen> {
   // ============================================================
 
   // GANTI jika nama file asset biru-kuning Anda berbeda.
-  static const String _splashAsset = 'images/bbglivin.png';
+  static const String _splashAsset = 'images/bekliv.jpeg';
+
+  // ============================================================
+  // WARNA
+  // ============================================================
+
+  static const Color _loginNavy = Color(0xFF031A57);
+  static const Color _activeBlue = Color(0xFF1683F7);
+
+  // Tinggi panel bawah (belum termasuk safe area bawah)
+  static const double _panelHeight = 280;
 
   // ============================================================
   // LOGIN
@@ -35,21 +46,6 @@ class _SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  // ============================================================
-  // LOGO LIVIN
-  // ============================================================
-
-  Widget _buildTopLogo(double screenWidth) {
-    final logoWidth = screenWidth < 360 ? 102.0 : 110.0;
-
-    return SizedBox(
-      width: logoWidth,
-      child: Image.asset(
-        'images/livincall.png',
-        fit: BoxFit.contain,
-      ),
-    );
-  }
   // ============================================================
   // FEATURE ICON
   // ============================================================
@@ -84,7 +80,7 @@ class _SplashScreenState extends State<SplashScreen> {
               style: GoogleFonts.inter(
                 fontSize: 11,
                 fontWeight: FontWeight.w400,
-                color: const Color(0xFF555555),
+                color: Colors.white,
                 height: 1.25,
               ),
             ),
@@ -93,32 +89,54 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
+
   // ============================================================
-  // INDICATOR
+  // INDICATOR (bar biru + tombol panah)
   // ============================================================
 
   Widget _buildIndicator() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          width: 9,
-          height: 9,
-          decoration: const BoxDecoration(
-            color: Color(0xFF2E7DFF),
-            shape: BoxShape.circle,
+    return Padding(
+      padding: const EdgeInsets.only(left: 32),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 52,
+            height: 5,
+            child: Stack(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    color: const Color(0x99FFFFFF),
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+                Container(
+                  width: 41,
+                  decoration: BoxDecoration(
+                    color: _activeBlue,
+                    borderRadius: BorderRadius.circular(3),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        Container(
-          width: 9,
-          height: 9,
-          decoration: const BoxDecoration(
-            color: Color(0xFFD9DDE3),
-            shape: BoxShape.circle,
+          const SizedBox(width: 12),
+          Container(
+            width: 18,
+            height: 18,
+            decoration: const BoxDecoration(
+              color: Color(0xCCFFFFFF),
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(
+              Icons.arrow_forward,
+              size: 12,
+              color: Color(0xFF8A8A8A),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -126,40 +144,33 @@ class _SplashScreenState extends State<SplashScreen> {
   // LOGIN BUTTON
   // ============================================================
 
-  Widget _buildLoginButton({
-    required double width,
-    required double height,
-  }) {
-    final buttonHeight = height < 650 ? 56.0 : 64.0;
-
+  Widget _buildLoginButton() {
     return SizedBox(
       width: double.infinity,
-      height: buttonHeight,
+      height: 55,
       child: ElevatedButton(
         onPressed: _goToLogin,
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF1683F7),
+          backgroundColor: _loginNavy,
           foregroundColor: Colors.white,
           elevation: 0,
           shadowColor: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(40),
-          ),
+          shape: const StadiumBorder(),
           padding: EdgeInsets.zero,
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
+            const Icon(
               Icons.fingerprint,
-              size: height < 650 ? 27 : 32,
+              size: 28,
               color: Colors.white,
             ),
             const SizedBox(width: 10),
             Text(
               'Login',
               style: GoogleFonts.inter(
-                fontSize: height < 650 ? 18 : 20,
+                fontSize: 19,
                 fontWeight: FontWeight.w700,
                 color: Colors.white,
               ),
@@ -176,121 +187,68 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
-      body: SafeArea(
-        bottom: false,
-        child: LayoutBuilder(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+      child: Scaffold(
+        backgroundColor: const Color(0xFFC9A55A),
+        body: LayoutBuilder(
           builder: (context, constraints) {
             final screenWidth = constraints.maxWidth;
-            final screenHeight = constraints.maxHeight;
+            final bottomInset = MediaQuery.of(context).padding.bottom;
 
-            // ========================================================
-            // RESPONSIVE BREAKPOINT
-            // ========================================================
+            // Padding kiri-kanan daftar menu
+            final listPad = screenWidth < 360 ? 12.0 : 14.0;
 
-            final bool isSmallPhone = screenHeight < 680;
-            final bool isVerySmallPhone = screenHeight < 600;
+            // Tombol login lebih menjorok ke dalam dari daftar menu
+            final buttonPad = 26.0 - listPad;
+            final gap = screenWidth < 360 ? 12.0 : 16.0;
 
-            // Ukuran artwork
-            double artworkWidth;
-
-            if (screenWidth < 340) {
-              artworkWidth = screenWidth * 1.45;
-            } else if (screenWidth < 400) {
-              artworkWidth = screenWidth * 1.40;
-            } else {
-              artworkWidth = screenWidth * 1.35;
-            }
-
-            // Tinggi area artwork
-            double artworkHeight = screenHeight * 0.78;
-
-            // Tinggi bottom panel
-            final bottomPanelTop = isVerySmallPhone
-                ? screenHeight * 0.63
-                : isSmallPhone
-                    ? screenHeight * 0.66
-                    : screenHeight * 0.70;
             return Stack(
               children: [
-                // ======================================================
-                // BACKGROUND
-                // ======================================================
+                // ==================================================
+                // ARTWORK FULL SCREEN (sampai belakang status bar)
+                // ==================================================
 
                 Positioned.fill(
-                  child: Container(
-                    color: const Color(0xFFF7F9FC),
+                  child: Image.asset(
+                    _splashAsset,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
                   ),
                 ),
 
-                // ======================================================
-                // LOGO KANAN ATAS
-                // ======================================================
-
-                Positioned(
-                  top: 15,
-                  right: screenWidth < 360 ? 12 : 18,
-                  child: _buildTopLogo(screenWidth),
-                ),
-
-                // ======================================================
-                // MAIN SPLASH ARTWORK
-                // ======================================================
-
-                Positioned(
-                  top: screenHeight * 0.02,
-                  left: 0,
-                  right: 0,
-                  height: artworkHeight,
-                  child: Center(
-                    child: SizedBox(
-                      width: artworkWidth,
-                      height: artworkHeight,
-                      child: Image.asset(
-                        _splashAsset,
-                        fit: BoxFit.contain,
-                        alignment: Alignment.center,
-                      ),
-                    ),
-                  ),
-                ),
-
-                // ======================================================
-                // BOTTOM WHITE PANEL
-                // ======================================================
+                // ==================================================
+                // PANEL BAWAH TRANSPARAN GELAP
+                // ==================================================
 
                 Positioned(
                   left: 0,
                   right: 0,
-                  top: bottomPanelTop,
                   bottom: 0,
+                  height: _panelHeight + bottomInset,
                   child: Container(
                     decoration: const BoxDecoration(
-                      color: Colors.white,
+                      color: Color(0x40000000),
                       borderRadius: BorderRadius.vertical(
-                        top: Radius.circular(30),
+                        top: Radius.circular(24),
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color(0x12000000),
-                          blurRadius: 20,
-                          offset: Offset(0, -5),
-                        ),
-                      ],
                     ),
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(
-                        screenWidth < 360 ? 14 : 20,
-                        isVerySmallPhone ? 14 : 17,
-                        screenWidth < 360 ? 14 : 20,
-                        10,
+                        listPad,
+                        31,
+                        listPad,
+                        0,
                       ),
                       child: Column(
                         children: [
-                          // ============================================
+                          // ==========================================
                           // FEATURE MENU
-                          // ============================================
+                          // ==========================================
 
                           SizedBox(
                             height: 100,
@@ -303,30 +261,22 @@ class _SplashScreenState extends State<SplashScreen> {
                                   assetPath: 'images/dashboard_icon_1.svg',
                                   label: 'e-money',
                                 ),
-                                SizedBox(
-                                  width: screenWidth < 360 ? 7 : 11,
-                                ),
+                                SizedBox(width: gap),
                                 _featureItem(
                                   assetPath: 'images/dashboard_icon_2.svg',
                                   label: 'Quick Pick',
                                 ),
-                                SizedBox(
-                                  width: screenWidth < 360 ? 7 : 11,
-                                ),
+                                SizedBox(width: gap),
                                 _featureItem(
                                   assetPath: 'images/dashboard_icon_3.svg',
                                   label: 'QR Bayar',
                                 ),
-                                SizedBox(
-                                  width: screenWidth < 360 ? 7 : 11,
-                                ),
+                                SizedBox(width: gap),
                                 _featureItem(
                                   assetPath: 'images/dashboard_icon_4.svg',
                                   label: 'QRIS Tap',
                                 ),
-                                SizedBox(
-                                  width: screenWidth < 360 ? 7 : 11,
-                                ),
+                                SizedBox(width: gap),
                                 _featureItem(
                                   assetPath: 'images/dashboard_icon_5.svg',
                                   label: 'QR Terima\nTransfer',
@@ -335,36 +285,28 @@ class _SplashScreenState extends State<SplashScreen> {
                             ),
                           ),
 
-                          // ============================================
+                          // ==========================================
                           // INDICATOR
-                          // ============================================
+                          // ==========================================
 
                           SizedBox(
-                            height: isVerySmallPhone ? 16 : 20,
+                            height: 40,
                             child: Center(
                               child: _buildIndicator(),
                             ),
                           ),
 
-                          // ============================================
+                          const SizedBox(height: 3),
+
+                          // ==========================================
                           // LOGIN BUTTON
-                          // ============================================
+                          // ==========================================
 
-                          SizedBox(
-                            height: isVerySmallPhone ? 6 : 8,
-                          ),
-
-                          _buildLoginButton(
-                            width: screenWidth,
-                            height: screenHeight,
-                          ),
-
-                          // ============================================
-                          // BOTTOM SAFE AREA
-                          // ============================================
-
-                          SizedBox(
-                            height: MediaQuery.of(context).padding.bottom,
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: buttonPad,
+                            ),
+                            child: _buildLoginButton(),
                           ),
                         ],
                       ),

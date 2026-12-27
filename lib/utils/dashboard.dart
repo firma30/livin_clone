@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:livin/utils/transfer_rupiah_screen.dart';
 import 'package:material_design_icons_flutter/material_design_icons_flutter.dart';
 
 import 'account_detail_screen.dart';
@@ -165,7 +166,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             alignment: Alignment.center,
             child: Text(
-              'PB',
+              'PJ',
               style: GoogleFonts.inter(
                 fontSize: 14,
                 fontWeight: FontWeight.w500,
@@ -187,7 +188,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'PT BARIIMANALA ...',
+                  'PT JEEVS INOVASI...',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.inter(
@@ -595,7 +596,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: 'Rp 17.621.482.529',
+                                text: 'Rp 103.047.471.245',
                                 style: GoogleFonts.inter(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w800,
@@ -877,9 +878,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: items.map((item) {
         return Expanded(
-          child: _favoriteItem(
-            item[0],
-            item[1],
+          child: InkWell(
+            borderRadius: BorderRadius.circular(16),
+            onTap: () {
+              if (item[1].startsWith('Transfer\nRupiah')) {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const TransferRupiahScreen(),
+                  ),
+                );
+              }
+            },
+            child: _favoriteItem(
+              item[0],
+              item[1],
+            ),
           ),
         );
       }).toList(),

@@ -20,8 +20,8 @@ class AccountDetailScreen extends StatefulWidget {
   const AccountDetailScreen({
     super.key,
     this.accountName = 'Tabungan Mandiri',
-    this.accountNumber = '1300002205832',
-    this.balance = 17621482529.00,
+    this.accountNumber = '041901002292309',
+    this.balance = 103047471245.00,
     this.profileAsset = 'images/debit-individu.png',
   });
 
@@ -99,14 +99,18 @@ class _AccountDetailScreenState extends State<AccountDetailScreen>
   late DateFormat _fmtDay;
 
   final List<String> _months = const [
-    'Juli',
-    'Agustus',
     'September',
+    'Oktober',
+    'November',
+    'Desember',
   ];
+
+  // Nomor bulan untuk tiap tab di atas (urutan harus sama dengan _months)
+  final List<int> _monthNumbers = const [7, 8, 9, 12];
 
   late final TabController _tabController;
 
-  int _selectedMonthIndex = 2;
+  int _selectedMonthIndex = 3;
   String _searchQuery = '';
 
   final GlobalKey<ScaffoldMessengerState> _scaffoldKey =
@@ -138,7 +142,7 @@ class _AccountDetailScreenState extends State<AccountDetailScreen>
     _tabController = TabController(
       length: _months.length,
       vsync: this,
-      initialIndex: 2,
+      initialIndex: 3,
     );
 
     _tabController.addListener(() {
@@ -215,128 +219,35 @@ class _AccountDetailScreenState extends State<AccountDetailScreen>
    * agar sesuai dengan screenshot referensi.
    */
   List<_Txn> _buildTransactions() {
+    _Txn masuk(DateTime tanggal, String ref, double jumlah) {
+      return _Txn(
+        date: tanggal,
+        title: 'Transfer Rupiah',
+        subtitle: 'Transfer dana masuk\n'
+            'Transfer dari BANK MANDIRI\n'
+            'REF $ref',
+        ref: ref,
+        icon: MdiIcons.transferRight,
+        amount: jumlah,
+        isIncome: true,
+      );
+    }
+
     final transactions = <_Txn>[
       // ============================================================
-      // JULI 2026 - TOTAL TRANSAKSI MASUK Rp17.000.000.000
+      // DESEMBER 2026 - TOTAL TRANSAKSI MASUK Rp100.000.000.000
       // ============================================================
-      _Txn(
-        date: DateTime(2026, 7, 29, 10, 15),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF JULI 001',
-        ref: 'JULI260729001',
-        icon: MdiIcons.transferRight,
-        amount: 5000000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 7, 23, 13, 40),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF JULI 002',
-        ref: 'JULI260723002',
-        icon: MdiIcons.transferRight,
-        amount: 4000000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 7, 15, 9, 30),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF JULI 003',
-        ref: 'JULI260715003',
-        icon: MdiIcons.transferRight,
-        amount: 3000000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 7, 4, 11, 5),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF JULI 004',
-        ref: 'JULI260704004',
-        icon: MdiIcons.transferRight,
-        amount: 5000000000,
-        isIncome: true,
-      ),
-
-      // ============================================================
-      // AGUSTUS 2026 - TOTAL TRANSAKSI MASUK Rp17.000.000.000
-      // ============================================================
-      _Txn(
-        date: DateTime(2026, 8, 28, 10, 20),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF AGUSTUS 001',
-        ref: 'AGT260828001',
-        icon: MdiIcons.transferRight,
-        amount: 6000000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 8, 19, 14, 10),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF AGUSTUS 002',
-        ref: 'AGT260819002',
-        icon: MdiIcons.transferRight,
-        amount: 4000000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 8, 11, 9, 45),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF AGUSTUS 003',
-        ref: 'AGT260811003',
-        icon: MdiIcons.transferRight,
-        amount: 3000000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 8, 3, 15, 25),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF AGUSTUS 004',
-        ref: 'AGT260803004',
-        icon: MdiIcons.transferRight,
-        amount: 4000000000,
-        isIncome: true,
-      ),
-
-      // ============================================================
-      // SEPTEMBER 2026 - TRANSAKSI MASUK Rp1-2 JUTA
-      // ============================================================
-      _Txn(
-        date: DateTime(2026, 9, 8, 10, 20),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF SEPTEMBER 001',
-        ref: 'SEP260908001',
-        icon: MdiIcons.transferRight,
-        amount: 2000000,
-        isIncome: true,
-      ),
-      _Txn(
-        date: DateTime(2026, 9, 5, 14, 10),
-        title: 'Transfer Rupiah',
-        subtitle: 'Transfer dana masuk\n'
-            'Transfer dari BANK MANDIRI\n'
-            'REF SEPTEMBER 002',
-        ref: 'SEP260905002',
-        icon: MdiIcons.transferRight,
-        amount: 1000000,
-        isIncome: true,
-      ),
+      masuk(DateTime(2026, 12, 1, 10, 0), 'DESEMBER 008', 20000000000),
+      masuk(DateTime(2026, 12, 4, 11, 30), 'DESEMBER 009', 15000000000),
+      masuk(DateTime(2026, 12, 7, 9, 15), 'DESEMBER 010', 12000000000),
+      masuk(DateTime(2026, 12, 10, 14, 0), 'DESEMBER 011', 10000000000),
+      masuk(DateTime(2026, 12, 13, 16, 20), 'DESEMBER 012', 9000000000),
+      masuk(DateTime(2026, 12, 16, 8, 45), 'DESEMBER 013', 8000000000),
+      masuk(DateTime(2026, 12, 19, 13, 10), 'DESEMBER 014', 9000000000),
+      masuk(DateTime(2026, 12, 24, 21, 30), 'DESEMBER 001', 5157384610),
+      masuk(DateTime(2026, 12, 25, 9, 15), 'DESEMBER 002', 7842615390),
+      masuk(DateTime(2026, 12, 26, 17, 32), 'DESEMBER 007', 2000000000),
+      masuk(DateTime(2026, 12, 27, 9, 11), 'DESEMBER 006', 2000000000),
     ];
 
     transactions.sort(
@@ -373,7 +284,7 @@ class _AccountDetailScreenState extends State<AccountDetailScreen>
     final scale = _scale(context);
     final horizontalPadding = _horizontalPadding(context);
 
-    final selectedMonth = 7 + _selectedMonthIndex;
+    final selectedMonth = _monthNumbers[_selectedMonthIndex];
 
     final filteredTransactions = _transactions
         .where(
